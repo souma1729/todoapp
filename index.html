@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>My Life Planner</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header>
+      <h1>My Life Planner</h1>
+      <p>私生活向けのシンプルな TODO ＋ カレンダー</p>
+    </header>
+
+    <main class="layout">
+      <section class="panel">
+        <h2>TODOを追加</h2>
+        <form id="todo-form" class="todo-form">
+          <label>
+            タスク名
+            <input id="todo-title" type="text" maxlength="80" required placeholder="例: ジムに行く" />
+          </label>
+          <label>
+            期限
+            <input id="todo-date" type="date" required />
+          </label>
+          <label>
+            優先度
+            <select id="todo-priority">
+              <option value="高">高</option>
+              <option value="中" selected>中</option>
+              <option value="低">低</option>
+            </select>
+          </label>
+          <label>
+            メモ
+            <textarea id="todo-note" rows="2" maxlength="180" placeholder="任意"></textarea>
+          </label>
+          <button type="submit">追加する</button>
+        </form>
+      </section>
+
+      <section class="panel">
+        <div class="todo-header">
+          <h2>TODO一覧</h2>
+          <select id="todo-filter">
+            <option value="all">すべて</option>
+            <option value="open" selected>未完了</option>
+            <option value="done">完了済み</option>
+          </select>
+        </div>
+        <ul id="todo-list" class="todo-list"></ul>
+        <p id="todo-empty" class="empty">タスクはまだありません。</p>
+      </section>
+
+      <section class="panel calendar-panel">
+        <div class="calendar-header">
+          <button id="prev-month" type="button">◀</button>
+          <h2 id="calendar-title"></h2>
+          <button id="next-month" type="button">▶</button>
+        </div>
+        <div class="calendar-weekdays" id="calendar-weekdays"></div>
+        <div class="calendar-grid" id="calendar-grid"></div>
+      </section>
+    </main>
+
+    <template id="todo-item-template">
+      <li class="todo-item">
+        <div class="todo-main">
+          <label class="check-wrap">
+            <input type="checkbox" class="todo-check" />
+            <span class="todo-title"></span>
+          </label>
+          <span class="badge"></span>
+        </div>
+        <div class="todo-meta"></div>
+        <p class="todo-note"></p>
+        <button class="delete-btn" type="button">削除</button>
+      </li>
+    </template>
+
+    <script src="script.js"></script>
+  </body>
+</html>
